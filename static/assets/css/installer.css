@@ -1,0 +1,467 @@
+:root {
+  color-scheme: light;
+  --page: #f4f6fa;
+  --surface: #fff;
+  --ink: #17233b;
+  --muted: #53617a;
+  --line: #dce3ef;
+  --accent: #214fc4;
+  --accent-hover: #193d9a;
+  --accent-soft: #edf3ff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--page);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: radial-gradient(ellipse 40rem 28rem at 50% 3rem, #e8efff, transparent);
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.site-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  max-width: 72rem;
+  min-height: 4.25rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+.repository-link {
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.repository-link:hover {
+  border-color: #aebcda;
+  color: var(--accent);
+}
+
+.repository-link span {
+  margin-inline-start: 0.2rem;
+}
+
+.page {
+  width: min(100% - 2rem, 44rem);
+  margin-inline: auto;
+  padding-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+.intro {
+  margin-bottom: clamp(1.4rem, 4vw, 2rem);
+  text-align: center;
+}
+
+.intro h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 750;
+  letter-spacing: -0.05em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.intro p {
+  margin: 0.65rem 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.installer {
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+  background: var(--surface);
+  box-shadow: 0 12px 36px rgb(26 48 93 / 8%);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0 clamp(0.7rem, 3vw, 1.4rem);
+  border-bottom: 1px solid var(--line);
+  border-radius: 1.2rem 1.2rem 0 0;
+  background: #fafbfe;
+  list-style: none;
+}
+
+.steps li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.28rem, 1.5vw, 0.55rem);
+  min-height: 3.75rem;
+  padding-block: 0.65rem;
+  border-block: 2px solid transparent;
+  color: var(--muted);
+  font-size: clamp(0.75rem, 2.8vw, 0.875rem);
+  font-weight: 650;
+}
+
+.steps li span {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  font-size: 0.75rem;
+}
+
+.steps li[aria-current="step"] {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+}
+
+.steps li[aria-current="step"] span {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.steps li[data-complete] span {
+  border-color: #d3dfff;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.step-body {
+  padding: clamp(1.1rem, 4vw, 1.85rem);
+}
+
+.step-body h2 {
+  margin: 0;
+  font-size: clamp(1.3rem, 4vw, 1.55rem);
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.step-description {
+  margin: 0.4rem 0 1.15rem;
+  color: var(--muted);
+  font-size: 0.925rem;
+  overflow-wrap: anywhere;
+}
+
+.search-field {
+  display: block;
+  position: relative;
+}
+
+.search-field::before,
+.search-field::after {
+  position: absolute;
+  top: 50%;
+  pointer-events: none;
+  content: "";
+}
+
+.search-field::before {
+  inset-inline-start: 0.92rem;
+  width: 0.72rem;
+  height: 0.72rem;
+  border: 1.5px solid var(--muted);
+  border-radius: 50%;
+  transform: translateY(-62%);
+}
+
+.search-field::after {
+  inset-inline-start: 1.47rem;
+  width: 0.36rem;
+  height: 1.5px;
+  border-radius: 1px;
+  background: var(--muted);
+  transform: translateY(0.245rem) rotate(45deg);
+}
+
+.search-field input,
+.version-select {
+  width: 100%;
+  min-height: 2.8rem;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid #b9c5d8;
+  border-radius: 0.58rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.search-field input {
+  padding-inline-start: 2.25rem;
+}
+
+.search-field input::placeholder {
+  color: var(--muted);
+}
+
+.device-count {
+  margin: 0.8rem 0 0.45rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.device-options {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.device-list {
+  max-height: 16.5rem;
+  margin: 0;
+  padding: 0.3rem;
+  overflow-y: auto;
+  scroll-padding: 0.3rem;
+  scrollbar-width: thin;
+  scrollbar-color: #adbcd5 transparent;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: #fafbfe;
+  list-style: none;
+}
+
+.device-list li + li {
+  margin-top: 0.15rem;
+}
+
+.device-option {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 3.65rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid transparent;
+  border-radius: 0.47rem;
+  cursor: pointer;
+}
+
+.device-option:hover {
+  background: #f0f4fc;
+}
+
+.device-option:has(input:checked) {
+  border-color: #aabefa;
+  background: var(--accent-soft);
+}
+
+.device-option input {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.device-name,
+.device-filename {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.device-name {
+  font-size: 0.925rem;
+  font-weight: 650;
+}
+
+.device-filename {
+  color: var(--muted);
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 0.78rem;
+}
+
+.version-field {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 650;
+}
+
+.version-select {
+  max-width: 20rem;
+}
+
+.firmware-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 1rem;
+  margin: 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: #fafbfe;
+}
+
+.firmware-summary dt {
+  margin-bottom: 0.25rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.firmware-summary dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.firmware-summary dd:not(.device-filename) {
+  font-weight: 650;
+}
+
+.message {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  min-height: 3.75rem;
+  padding: 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: #fafbfe;
+  color: var(--muted);
+}
+
+.message p,
+.tool-status {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.step-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  padding: 0.85rem clamp(1.1rem, 4vw, 1.85rem);
+  border-top: 1px solid var(--line);
+}
+
+.step-actions > .button-primary,
+.step-actions > esp-web-install-button {
+  margin-inline-start: auto;
+}
+
+.tool-status {
+  color: var(--muted);
+}
+
+.step-actions > .tool-status,
+esp-web-install-button[install-unsupported] {
+  flex: 1 1 15rem;
+}
+
+.button {
+  min-height: 2.75rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.58rem;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+}
+
+.button-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.button-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.button-secondary {
+  border-color: #bdc9dc;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.button-secondary:hover:not(:disabled) {
+  border-color: #aabefa;
+  background: var(--accent-soft);
+}
+
+.button:disabled {
+  border-color: transparent;
+  background: #e8edf5;
+  color: var(--muted);
+  cursor: default;
+}
+
+.site-footer {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.2rem;
+  margin: 1.2rem auto 0;
+  padding: 0 1rem 1.5rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer a:hover {
+  color: var(--accent);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 30rem) {
+  .site-bar {
+    min-height: 3.75rem;
+  }
+
+  .page {
+    padding-top: 1.6rem;
+  }
+
+  .device-list {
+    max-height: clamp(10rem, 25vh, 16.5rem);
+  }
+
+  .firmware-summary {
+    grid-template-columns: 1fr;
+  }
+}
