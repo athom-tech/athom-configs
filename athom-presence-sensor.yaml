@@ -10,7 +10,7 @@ substitutions:
   # Project Name
   project_name: "China Athom Technology.Athom Presence Sensor"
   # Projection version denotes the release version of the yaml file, allowing checking of deployed vs latest version
-  project_version: "v1.0.7"
+  project_version: "v1.0.8"
   # Define a domain for this device to use. i.e. iot.home.lan (so device will appear as athom-smart-plug-v2.iot.home.lan in DNS/DHCP logs)
   dns_domain: ".local"
   # Set timezone of the smart plug. Useful if the plug is in a location different to the HA server. Can be entered in unix Country/Area format (i.e. "Australia/Sydney")
@@ -27,6 +27,15 @@ substitutions:
   log_level: "DEBUG"
   # Enable or disable the use of IPv6 networking on the device
   ipv6_enable: "false"
+  # GPIO pin assignments
+  status_led_pin: "GPIO16"
+  i2c_sda_pin: "GPIO4"
+  i2c_scl_pin: "GPIO5"
+  uart_tx_pin: "GPIO15"
+  uart_rx_pin: "GPIO13"
+  button_pin: "GPIO0"
+  pir_sensor_pin: "GPIO14"
+  mmwave_sensor_pin: "GPIO12"
 
 esphome:
   name: "${name}"
@@ -85,18 +94,18 @@ light:
   - platform: status_led
     name: "Status LED"
     id: led
-    pin: GPIO16
+    pin: ${status_led_pin}
     disabled_by_default: true
     entity_category: config
 
 i2c:
-  sda: GPIO4
-  scl: GPIO5
+  sda: ${i2c_sda_pin}
+  scl: ${i2c_scl_pin}
   scan: true
 
 uart:
-  tx_pin: GPIO15
-  rx_pin: GPIO13
+  tx_pin: ${uart_tx_pin}
+  rx_pin: ${uart_rx_pin}
   baud_rate: 115200
   # debug:
   #   direction: BOTH
@@ -113,7 +122,7 @@ binary_sensor:
 
   - platform: gpio
     pin:
-      number: GPIO0
+      number: ${button_pin}
       mode: INPUT_PULLUP
       inverted: true
     name: "Button"
@@ -126,7 +135,7 @@ binary_sensor:
 
   - platform: gpio
     pin:
-      number: GPIO14
+      number: ${pir_sensor_pin}
       mode:
         input: true
         pullup: true
@@ -145,7 +154,7 @@ binary_sensor:
 
   - platform: gpio
     pin:
-      number: GPIO12
+      number: ${mmwave_sensor_pin}
       mode:
         input: true
         pullup: true

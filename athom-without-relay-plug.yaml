@@ -5,7 +5,7 @@ substitutions:
   room: ""
   device_description: "athom esp8285 without relay plug"
   project_name: "China Athom Technology.Athom Without Relay Plug"
-  project_version: "v2.0.11"
+  project_version: "v2.0.12"
   sensor_update_interval: "10s"
   # Define a domain for this device to use. i.e. iot.home.lan (so device will appear as athom-smart-plug-v2.iot.home.lan in DNS/DHCP logs)
   dns_domain: ".local"
@@ -25,6 +25,10 @@ substitutions:
   ipv6_enable: "false"
   # Hide the ENERGY sensor that shows kWh consumed, but with no time period associated with it. Resets when device restarted and reflashed.
   hide_energy_sensor: "false"
+  # GPIO pin assignments
+  uart_rx_pin: "GPIO3"
+  button_pin: "GPIO5"
+  status_led_pin: "GPIO13"
 
 esphome:
   name: "${name}"
@@ -85,7 +89,7 @@ dashboard_import:
 #   - source: github://dentra/esphome-components
 
 uart:
-  rx_pin: RX
+  rx_pin: ${uart_rx_pin}
   baud_rate: 4800
   parity: EVEN
 
@@ -102,7 +106,7 @@ binary_sensor:
 
   - platform: gpio
     pin:
-      number: 5
+      number: ${button_pin}
       mode: INPUT_PULLUP
       inverted: true
     name: "Button"
@@ -196,7 +200,7 @@ sensor:
     update_interval: ${sensor_update_interval}
 
   - platform: total_daily_energy
-    name: "Total Energy Since Boot"
+    name: "Total Energy Today"
     restore: true
     power_id: power_sensor
     unit_of_measurement: kWh
@@ -256,7 +260,7 @@ light:
     disabled_by_default: true
     pin:
       inverted: true
-      number: GPIO13
+      number: ${status_led_pin}
 
 debug:
   update_interval: 5s

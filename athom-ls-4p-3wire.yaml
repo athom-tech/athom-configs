@@ -1,12 +1,16 @@
 substitutions:
   device_name: "athom-ls-4p-3wire"
   project_name: "China Athom Technology.LS 4P 3Wire"
-  project_version: "1.1.5"
+  project_version: "1.1.6"
   button_toggle: "true"
   led_restore_mode: RESTORE_DEFAULT_OFF
   number_of_leds: '150'
   led_rgb_order: GRB
   led_chipset: WS2811
+  # GPIO pin assignments
+  button_pin: "GPIO0"
+  power_supply_pin: "GPIO12"
+  led_strip_data_pin: "GPIO1"
 
 esphome:
   name: "${device_name}"
@@ -55,7 +59,7 @@ binary_sensor:
 
   - platform: gpio
     pin:
-      number: 0
+      number: ${button_pin}
       mode: INPUT_PULLUP
       inverted: true
     name: "Power Button"
@@ -91,11 +95,11 @@ button:
 
 power_supply:
   - id: relay
-    pin: GPIO12
+    pin: ${power_supply_pin}
 
 light:
   - platform: fastled_clockless
-    pin: GPIO1
+    pin: ${led_strip_data_pin}
     id: leds
     name: "Light strip controller"
     power_supply: relay

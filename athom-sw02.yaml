@@ -10,7 +10,7 @@ substitutions:
   # Project Name
   project_name: "China Athom Technology.2Gang Switch"
   # Projection version denotes the release version of the yaml file, allowing checking of deployed vs latest version
-  project_version: "v1.1.7"
+  project_version: "v1.1.8"
   # Restore the relay (GPO switch) upon reboot to state:
   light1_restore_mode: RESTORE_DEFAULT_OFF
   light2_restore_mode: RESTORE_DEFAULT_OFF
@@ -30,6 +30,14 @@ substitutions:
   log_level: "DEBUG"
   # Enable or disable the use of IPv6 networking on the device
   ipv6_enable: "false"
+  # GPIO pin assignments
+  button1_pin: "GPIO3"
+  button2_pin: "GPIO5"
+  relay1_pin: "GPIO13"
+  relay2_pin: "GPIO4"
+  button_led1_pin: "GPIO14"
+  button_led2_pin: "GPIO1"
+  status_led_pin: "GPIO0"
 
 esphome:
   name: "${name}"
@@ -137,7 +145,7 @@ binary_sensor:
   - platform: gpio
     pin:
       inverted: true
-      number: GPIO3
+      number: ${button1_pin}
       mode:
         input: true
         pullup: true
@@ -158,7 +166,7 @@ binary_sensor:
   - platform: gpio
     pin:
       inverted: true
-      number: GPIO5
+      number: ${button2_pin}
       mode:
         input: true
         pullup: true
@@ -204,19 +212,19 @@ button:
 output:
   # Relays
   - platform: gpio
-    pin: GPIO13
+    pin: ${relay1_pin}
     id: relay1
   - platform: gpio
-    pin: GPIO4
+    pin: ${relay2_pin}
     id: relay2
 
   # Button LEDs (1.0 = Blue / 0.0 = Red)
   - platform: esp8266_pwm
-    pin: GPIO14
+    pin: ${button_led1_pin}
     inverted: true
     id: button_led1
   - platform: esp8266_pwm
-    pin: GPIO1
+    pin: ${button_led2_pin}
     inverted: true
     id: button_led2
 
@@ -225,7 +233,7 @@ light:
     name: "Status LED"
     disabled_by_default: true
     pin:
-      number: GPIO0
+      number: ${status_led_pin}
       inverted: true
 
   # Relays

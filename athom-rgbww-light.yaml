@@ -10,7 +10,7 @@ substitutions:
   # Project Name
   project_name: "China Athom Technology.Athom RGBCW Bulb"
   # Projection version denotes the release version of the yaml file, allowing checking of deployed vs latest version
-  project_version: "v1.1.8"
+  project_version: "v1.1.9"
    # Restore the light (GPO switch) upon reboot to state:
   light_restore_mode: RESTORE_DEFAULT_ON
   # Define a domain for this device to use. i.e. iot.home.lan (so device will appear as athom-smart-plug-v2.iot.home.lan in DNS/DHCP logs)
@@ -30,6 +30,12 @@ substitutions:
   # Enable or disable the use of IPv6 networking on the device
   ipv6_enable: "false"
   color_interlock: "true"
+  # GPIO pin assignments
+  red_pin: "GPIO4"
+  green_pin: "GPIO12"
+  blue_pin: "GPIO14"
+  warm_white_pin: "GPIO13"
+  white_pin: "GPIO5"
 
 globals:
   - id: fast_boot
@@ -174,27 +180,27 @@ button:
 output:
   - platform: esp8266_pwm
     id: red_output
-    pin: GPIO4
+    pin: ${red_pin}
     min_power: 0.000499
     max_power: 1
   - platform: esp8266_pwm
     id: green_output
-    pin: GPIO12
+    pin: ${green_pin}
     min_power: 0.000499
     max_power: 1
   - platform: esp8266_pwm
     id: blue_output
-    pin: GPIO14
+    pin: ${blue_pin}
     min_power: 0.000499
     max_power: 1
   - platform: esp8266_pwm
     id: warm_white_output
-    pin: GPIO13
+    pin: ${warm_white_pin}
     min_power: 0.000499
     max_power: 0.9
   - platform: esp8266_pwm
     id: white_output
-    pin: GPIO5
+    pin: ${white_pin}
     min_power: 0.000499
     max_power: 0.9
 

@@ -1,12 +1,15 @@
 substitutions:
   device_name: "athom-ws2812b"
   project_name: "China Athom Technology.WS2812B Controller"
-  project_version: "1.1.5"
+  project_version: "1.1.6"
   button_toggle: "true"
   led_restore_mode: RESTORE_DEFAULT_OFF
   number_of_leds: '150'
   led_rgb_order: GRB
   led_chipset: WS2811
+  # GPIO pin assignments
+  button_pin: "GPIO0"
+  led_strip_data_pin: "GPIO1"
 
 esphome:
   name: "${device_name}"
@@ -58,7 +61,7 @@ binary_sensor:
 
   - platform: gpio
     pin:
-      number: 0
+      number: ${button_pin}
       mode: INPUT_PULLUP
       inverted: true
     name: "Power Button"
@@ -94,7 +97,7 @@ button:
 
 light:
   - platform: fastled_clockless
-    pin: GPIO1
+    pin: ${led_strip_data_pin}
     id: leds
     name: "WS2812B Controller"
     chipset: ${led_chipset}

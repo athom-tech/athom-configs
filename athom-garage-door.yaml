@@ -10,7 +10,7 @@ substitutions:
   # Project Name
   project_name: "China Athom Technology.Athom Garage Door Opener"
   # Projection version denotes the release version of the yaml file, allowing checking of deployed vs latest version
-  project_version: "v1.2.7"
+  project_version: "v1.2.8"
   # Status inverted
   status_inverted: "true"
   # Define a domain for this device to use. i.e. iot.home.lan (so device will appear as athom-smart-plug-v2.iot.home.lan in DNS/DHCP logs)
@@ -29,6 +29,11 @@ substitutions:
   log_level: "DEBUG"
   # Enable or disable the use of IPv6 networking on the device
   ipv6_enable: "false"
+  # GPIO pin assignments
+  contact_pin: "GPIO4"
+  button_pin: "GPIO14"
+  relay_pin: "GPIO5"
+  status_led_pin: "GPIO12"
 
 esphome:
   name: "${name}"
@@ -105,14 +110,14 @@ binary_sensor:
     device_class: garage_door
     id: contact
     pin:
-      number: GPIO4
+      number: ${contact_pin}
       inverted: "${status_inverted}"
     filters:
       - delayed_on: 20ms
 
   - platform: gpio
     pin:
-      number: GPIO14
+      number: ${button_pin}
       mode: INPUT_PULLUP
       inverted: true
     name: "Button"
@@ -145,7 +150,7 @@ button:
 
 switch:
   - platform: gpio
-    pin: GPIO5
+    pin: ${relay_pin}
     name: "Relay"
     id: relay
     disabled_by_default: true
@@ -162,7 +167,7 @@ light:
     disabled_by_default: true
     pin:
       inverted: true
-      number: GPIO12
+      number: ${status_led_pin}
 
 cover:
   - platform: template

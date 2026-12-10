@@ -34,7 +34,7 @@ substitutions:
   room: ""                                    # Links device to a HA Area (e.g. "Lounge Room")
   device_description: "Athom IR Remote Controller"
   project_name: "China Athom Technology.Athom IR Remote"
-  project_version: "v1.0.3"
+  project_version: "v1.0.4"
   timezone: ""                                # Unix tz format e.g. "Australia/Sydney". Empty = UTC
   sntp_update_interval: "6h"
   sntp_server_1: "0.pool.ntp.org"
@@ -44,6 +44,11 @@ substitutions:
   log_level: "DEBUG"                           # NONE | ERROR | WARN | INFO | DEBUG | VERBOSE
   ipv6_enable: "false"
   dns_domain: ".local"                        # Appended to hostname in DNS/DHCP (e.g. "athom-ir-remote.local")
+  # GPIO pin assignments
+  ir_transmitter_pin: "GPIO4"
+  ir_receiver_pin: "GPIO5"
+  status_led_pin: "GPIO13"
+  button_pin: "GPIO0"
 
 
 # -----------------------------------------------------------------------------
@@ -117,7 +122,7 @@ dashboard_import:
 remote_transmitter:
   id: ir_transmitter
   pin:
-    number: GPIO4
+    number: ${ir_transmitter_pin}
   carrier_duty_percent: 50%                   # Standard 50% duty cycle for 38kHz IR carrier
 
 # Receives and decodes incoming IR signals. dump: all logs every received code
@@ -125,7 +130,7 @@ remote_transmitter:
 remote_receiver:
   id: ir_receiver
   pin:
-    number: GPIO5
+    number: ${ir_receiver_pin}
     inverted: true                            # TSOP receivers output active-low
   dump: all                                   # Log all received codes regardless of protocol
   tolerance: 25%                              # Accepts signals up to 25% outside spec — helps with noisy/weak remotes
@@ -158,7 +163,7 @@ light:
     id: status_led_light
     disabled_by_default: true
     pin:
-      number: GPIO13
+      number: ${status_led_pin}
       inverted: true                          # LED is active-low on this hardware
 
 
@@ -177,7 +182,7 @@ binary_sensor:
 
   - platform: gpio
     pin:
-      number: GPIO0
+      number: ${button_pin}
       mode: INPUT_PULLUP
       inverted: true
     id: physical_button

@@ -10,7 +10,7 @@ substitutions:
   # Project Name
   project_name: "China Athom Technology.4Gang Switch"
   # Projection version denotes the release version of the yaml file, allowing checking of deployed vs latest version
-  project_version: "v1.1.7"
+  project_version: "v1.1.8"
    # Restore the relay (GPO switch) upon reboot to state:
   light1_restore_mode: RESTORE_DEFAULT_OFF
   light2_restore_mode: RESTORE_DEFAULT_OFF
@@ -32,6 +32,16 @@ substitutions:
   log_level: "DEBUG"
   # Enable or disable the use of IPv6 networking on the device
   ipv6_enable: "false"
+  # GPIO pin assignments
+  button1_pin: "GPIO12"
+  button2_pin: "GPIO3"
+  button3_pin: "GPIO5"
+  button4_pin: "GPIO16"
+  relay1_pin: "GPIO13"
+  relay2_pin: "GPIO4"
+  relay3_pin: "GPIO15"
+  relay4_pin: "GPIO14"
+  status_led_pin: "GPIO0"
 
 esphome:
   name: "${name}"
@@ -143,7 +153,7 @@ binary_sensor:
   - platform: gpio
     pin:
       inverted: true
-      number: GPIO12
+      number: ${button1_pin}
     name: "Button1"
     disabled_by_default: true
     on_multi_click:
@@ -160,7 +170,7 @@ binary_sensor:
   - platform: gpio
     pin:
       inverted: true
-      number: GPIO3
+      number: ${button2_pin}
     name: "Button2"
     disabled_by_default: true
     on_click:
@@ -171,7 +181,7 @@ binary_sensor:
   - platform: gpio
     pin:
       inverted: true
-      number: GPIO5
+      number: ${button3_pin}
     name: "Button3"
     disabled_by_default: true
     on_click:
@@ -182,7 +192,7 @@ binary_sensor:
   - platform: gpio
     pin:
       inverted: true
-      number: GPIO16
+      number: ${button4_pin}
     name: "Button4"
     disabled_by_default: true
     on_click:
@@ -224,16 +234,16 @@ button:
 output:
   # Relays
   - platform: gpio
-    pin: GPIO13
+    pin: ${relay1_pin}
     id: relay1
   - platform: gpio
-    pin: GPIO4
+    pin: ${relay2_pin}
     id: relay2
   - platform: gpio
-    pin: GPIO15
+    pin: ${relay3_pin}
     id: relay3
   - platform: gpio
-    pin: GPIO14
+    pin: ${relay4_pin}
     id: relay4
 
 light:
@@ -241,7 +251,7 @@ light:
     name: "Status LED"
     disabled_by_default: true
     pin:
-      number: GPIO0
+      number: ${status_led_pin}
       inverted: true
 
   # Relays

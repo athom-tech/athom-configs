@@ -5,7 +5,7 @@ substitutions:
   room: ""
   device_description: "athom esp8285 power monitoring smart plug v2"
   project_name: "China Athom Technology.Athom Plug V2"
-  project_version: "v2.1.2"
+  project_version: "v2.1.3"
   sensor_update_interval: "10s"
   relay_restore_mode: RESTORE_DEFAULT_ON
   # Current Limit in Amps. AU Plug = 10. IL, BR, EU, UK, US Plug = 16.
@@ -32,6 +32,11 @@ substitutions:
   early_pin_init: "true"
   # Power plug icon selection. Change to reflect the type/country of powr plug in use, this will update the power plug icon shown next to the switch
   power_plug_type: "power-socket-us"  # Options: power-socket-au | power-socket-ch | power-socket-de | power-socket-eu | power-socket-fr | power-socket-it | power-socket-jp | power-socket-uk | power-socket-us |
+  # GPIO pin assignments
+  uart_rx_pin: "GPIO3"
+  button_pin: "GPIO5"
+  relay_pin: "GPIO12"
+  status_led_pin: "GPIO13"
 
 
 ########################## End of Substitutions #########################
@@ -119,7 +124,7 @@ dashboard_import:
 #   - source: github://dentra/esphome-components
 
 uart:
-  rx_pin: RX
+  rx_pin: ${uart_rx_pin}
   baud_rate: 4800
   parity: EVEN
 
@@ -156,7 +161,7 @@ binary_sensor:
 
   - platform: gpio
     pin:
-      number: 5
+      number: ${button_pin}
       mode: INPUT_PULLUP
       inverted: true
     id: power_button
@@ -269,7 +274,7 @@ sensor:
     update_interval: ${sensor_update_interval}
 
   - platform: total_daily_energy
-    name: "Total Energy Since Boot"
+    name: "Total Energy Today"
     restore: true
     power_id: power_sensor
     unit_of_measurement: kWh
@@ -328,7 +333,7 @@ button:
 switch:
   - platform: gpio
     name: "Switch"
-    pin: GPIO12
+    pin: ${relay_pin}
     id: relay
     restore_mode: ${relay_restore_mode}
     icon: mdi:${power_plug_type}
@@ -341,7 +346,7 @@ light:
     disabled_by_default: true
     pin:
       inverted: true
-      number: GPIO13
+      number: ${status_led_pin}
 
 debug:
   update_interval: 5s

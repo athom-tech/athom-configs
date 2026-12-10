@@ -10,7 +10,7 @@ substitutions:
   # Project Name
   project_name: "China Athom Technology.Athom 4CH Relay Board"
   # Projection version denotes the release version of the yaml file, allowing checking of deployed vs latest version
-  project_version: "v1.0.7"
+  project_version: "v1.0.8"
    # Restore the relay (GPO switch) upon reboot to state:
   relay1_restore_mode: RESTORE_DEFAULT_OFF
   relay2_restore_mode: RESTORE_DEFAULT_OFF
@@ -32,6 +32,12 @@ substitutions:
   log_level: "DEBUG"
   # Enable or disable the use of IPv6 networking on the device
   ipv6_enable: "false"
+  # GPIO pin assignments
+  relay1_pin: "GPIO16"
+  relay2_pin: "GPIO14"
+  relay3_pin: "GPIO12"
+  relay4_pin: "GPIO13"
+  status_led_pin: "GPIO5"
 
 esphome:
   name: "${name}"
@@ -125,25 +131,25 @@ button:
 switch:
   - platform: gpio
     name: "Relay1"
-    pin: GPIO16
+    pin: ${relay1_pin}
     id: relay1
     restore_mode: ${relay1_restore_mode}
 
   - platform: gpio
     name: "Relay2"
-    pin: GPIO14
+    pin: ${relay2_pin}
     id: relay2
     restore_mode: ${relay2_restore_mode}
 
   - platform: gpio
     name: "Relay3"
-    pin: GPIO12
+    pin: ${relay3_pin}
     id: relay3
     restore_mode: ${relay3_restore_mode}
 
   - platform: gpio
     name: "Relay4"
-    pin: GPIO13
+    pin: ${relay4_pin}
     id: relay4
     restore_mode: ${relay4_restore_mode}
 
@@ -153,7 +159,7 @@ light:
     disabled_by_default: true
     pin:
       inverted: true
-      number: GPIO5
+      number: ${status_led_pin}
 
 debug:
   update_interval: 5s

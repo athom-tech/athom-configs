@@ -10,7 +10,7 @@ substitutions:
   # Project Name
   project_name: "China Athom Technology.CB02 Relay Switch"
   # Projection version denotes the release version of the yaml file, allowing checking of deployed vs latest version
-  project_version: "v1.1.7"
+  project_version: "v1.1.8"
    # Restore the relay (GPO switch) upon reboot to state:
   relay_restore_mode: RESTORE_DEFAULT_OFF
   # Define a domain for this device to use. i.e. iot.home.lan (so device will appear as athom-smart-plug-v2.iot.home.lan in DNS/DHCP logs)
@@ -29,6 +29,10 @@ substitutions:
   log_level: "DEBUG"
   # Enable or disable the use of IPv6 networking on the device
   ipv6_enable: "false"
+  # GPIO pin assignments
+  button_pin: "GPIO3"
+  relay_pin: "GPIO13"
+  status_led_pin: "GPIO4"
 
 esphome:
   name: "${name}"
@@ -132,7 +136,7 @@ binary_sensor:
 
   - platform: gpio
     pin:
-      number: GPIO3
+      number: ${button_pin}
       mode: INPUT_PULLUP
       inverted: true
     name: "Power Button"
@@ -182,7 +186,7 @@ button:
 switch:
   - platform: gpio
     name: "Relay"
-    pin: GPIO13
+    pin: ${relay_pin}
     id: relay
     restore_mode: ${relay_restore_mode}
     on_turn_on:
@@ -197,7 +201,7 @@ light:
     disabled_by_default: true
     pin:
       inverted: true
-      number: GPIO4
+      number: ${status_led_pin}
 
 debug:
   update_interval: 5s
